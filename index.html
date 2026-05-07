@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PantelAI — AI workflows for Nigerian businesses</title>
+  <meta name="description" content="We build AI workflows that fit your operations — lead generation, document handling, payment reminders. Guarded by local checks. Book a call.">
+  <meta property="og:title" content="PantelAI — AI workflows for Nigerian businesses">
+  <meta property="og:description" content="We build AI workflows that fit your operations — lead generation, document handling, payment reminders. Guarded by local checks. Book a call.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* PantelAI landing — warm palette, dark mode, accent #b8732a */
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+    :root {
+      --serif: 'Newsreader', 'Iowan Old Style', 'Source Serif Pro', Georgia, serif;
+      --sans:  'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'Helvetica Neue', Arial, sans-serif;
+      --mono:  'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      --bg: #13110d;
+      --surface: #1a1814;
+      --surface-2: #221f19;
+      --ink: #f1ebdd;
+      --ink-2: #cfc7b3;
+      --ink-3: #8a8473;
+      --rule: rgba(241,235,221,0.10);
+      --rule-strong: rgba(241,235,221,0.22);
+      --accent: #b8732a;
+      --accent-ink: #fbf7ec;
+    }
+
+    html, body { background: var(--bg); }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      font-feature-settings: 'ss01', 'cv11';
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ── Top bar ───────────────────────────────────────────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 18px 0;
+      background: color-mix(in oklab, var(--bg) 78%, transparent);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border-bottom: 1px solid transparent;
+      transition: border-color 200ms ease, padding 200ms ease;
+    }
+    .topbar.is-stuck {
+      padding: 12px 0;
+      border-bottom-color: var(--rule);
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+    }
+    .brand-mark {
+      width: 22px; height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 19px;
+      letter-spacing: -0.005em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .topbar-wa {
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .topbar-wa:hover { color: var(--ink); text-decoration: none; }
+    .topbar-cta {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: transparent;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .topbar-cta:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* ── Hero ──────────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      padding: 64px 0 80px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    @media (min-width: 800px) { .hero { padding: 96px 0 120px; } }
+
+    .ambient {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 90%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 90%);
+      opacity: 0.6;
+    }
+    .amb-dot {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      background: var(--ink);
+      opacity: 0.05;
+      transform: translate(-50%, -50%);
+      animation: amb-breathe 6s ease-in-out infinite;
+    }
+    @keyframes amb-breathe {
+      0%, 100% { opacity: 0.04; }
+      50%      { opacity: 0.14; }
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    @media (min-width: 980px) {
+      .hero-grid { grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: center; }
+    }
+
+    .eyebrow {
+      margin: 0 0 28px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow .dot {
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 25%, transparent);
+      animation: eb-pulse 2s ease-in-out infinite;
+    }
+    @keyframes eb-pulse {
+      0%, 100% { box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 20%, transparent); }
+      50%      { box-shadow: 0 0 0 7px color-mix(in oklab, var(--accent) 0%, transparent); }
+    }
+
+    .hero-h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 6.4vw, 84px);
+      line-height: 0.98;
+      letter-spacing: -0.022em;
+      margin: 0 0 28px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .subhead {
+      font-size: clamp(17px, 1.4vw, 20px);
+      line-height: 1.5;
+      color: var(--ink-2);
+      margin: 0 0 36px;
+      max-width: 56ch;
+      text-wrap: pretty;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      padding: 14px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 180ms ease, filter 180ms ease, box-shadow 180ms ease;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.05) inset, 0 6px 18px -8px color-mix(in oklab, var(--accent) 60%, transparent);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      text-decoration: none;
+      color: var(--accent-ink);
+      transform: translateY(-1px);
+    }
+    .btn-primary .arrow {
+      transition: transform 180ms ease;
+    }
+    .btn-primary:hover .arrow { transform: translateX(3px); }
+    .btn-large {
+      padding: 18px 28px;
+      font-size: 17px;
+    }
+
+    .whatsapp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-2);
+    }
+    .whatsapp-link:hover { color: var(--ink); text-decoration: none; }
+    .whatsapp-link strong { color: var(--ink); font-weight: 500; }
+    .wa-glyph {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--accent) 18%, transparent);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── Chat demo ─────────────────────────────────────────────────────────── */
+    .chat-demo {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      justify-self: end;
+    }
+    .chat-frame {
+      position: relative;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 0;
+      overflow: hidden;
+      box-shadow:
+        0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent) inset,
+        0 30px 60px -30px rgba(0,0,0,0.35);
+    }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .chat-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #19a974;
+      box-shadow: 0 0 0 3px rgba(25,169,116,0.18);
+    }
+    .chat-title { flex: 1; }
+    .chat-rec {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+    .chat-meta {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: color-mix(in oklab, var(--accent) 4%, transparent);
+    }
+    .chat-meta-role {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+    }
+    .chat-meta-flow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--accent) 12%, transparent);
+      border: 1px solid color-mix(in oklab, var(--accent) 26%, transparent);
+      white-space: nowrap;
+    }
+
+    .chat-body {
+      height: 420px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+      overflow: hidden;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .chat-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+    .chat-foot-lbl { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .chat-pips {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .chat-pip {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--ink-3);
+      opacity: 0.3;
+      transition: opacity 240ms ease, background 240ms ease, width 240ms ease;
+    }
+    .chat-pip.is-on {
+      background: var(--accent);
+      opacity: 1;
+      width: 22px;
+    }
+
+    .msg {
+      display: flex;
+      animation: msg-in 320ms cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .msg-user { justify-content: flex-end; }
+    .msg-bot  { justify-content: flex-start; }
+
+    .bubble {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--rule);
+    }
+    .msg-user .bubble {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+      border-bottom-right-radius: 4px;
+    }
+    .msg-bot .bubble {
+      border-bottom-left-radius: 4px;
+      max-width: 100%;
+    }
+    .msg-bot:has(.rich-card) {
+      /* let rich cards span the message row */
+      width: 100%;
+    }
+    .msg-bot .rich-card {
+      max-width: 92%;
+    }
+
+    .bubble.typing {
+      display: inline-flex;
+      gap: 4px;
+      padding: 12px 14px;
+    }
+    .bubble.typing span {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--ink-3);
+      animation: dot-bounce 1.2s ease-in-out infinite;
+    }
+    .bubble.typing span:nth-child(2) { animation-delay: 0.15s; }
+    .bubble.typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes dot-bounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+      30%           { transform: translateY(-3px); opacity: 1; }
+    }
+
+    .msg-system { justify-content: center; }
+    .sys-line {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      background: color-mix(in oklab, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ── Rich cards inside chat ─────────────────────────────────────────── */
+    .rich-card {
+      background: var(--surface-2);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      color: var(--ink);
+      width: 100%;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rich-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rich-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .rich-pill {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--ink-2);
+      background: color-mix(in oklab, var(--ink) 6%, transparent);
+      border: 1px solid var(--rule);
+      white-space: nowrap;
+    }
+    .rich-pill-warn {
+      color: var(--accent);
+      background: color-mix(in oklab, var(--accent) 12%, transparent);
+      border-color: color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+    .rich-pill-ok {
+      color: #19a974;
+      background: rgba(25,169,116,0.12);
+      border-color: rgba(25,169,116,0.32);
+    }
+    .rich-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+    }
+    .rich-row {
+      font-size: 12px;
+      color: var(--ink-2);
+      display: flex;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rich-row.sub { color: var(--ink-3); margin-top: 2px; }
+
+    /* Listing variant */
+    .listing-card {
+      flex-direction: row;
+      gap: 12px;
+      padding: 10px;
+      align-items: stretch;
+    }
+    .listing-thumb {
+      width: 80px; height: 56px;
+      border-radius: 8px;
+      background: color-mix(in oklab, var(--ink) 6%, transparent);
+      color: var(--ink-2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .listing-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+
+    /* Archive list */
+    .archive-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .archive-list li {
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 6px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .archive-list li:first-child { border-top: none; }
+    .archive-list .ar-date {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .archive-list .ar-title { color: var(--ink); }
+    .archive-list .ar-amt {
+      color: var(--ink);
+      font-weight: 500;
+      font-family: var(--mono);
+      font-size: 12px;
+    }
+    .archive-list .ar-more {
+      grid-template-columns: 1fr;
+      color: var(--ink-3);
+      font-style: italic;
+      font-size: 11.5px;
+    }
+
+    /* Mortgage card */
+    .mortgage-amount {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .mortgage-amount .mg-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .mortgage-amount .mg-amt {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: -0.018em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .mortgage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+    }
+    .mortgage-grid div {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 12px;
+    }
+    .mortgage-grid span {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .mortgage-grid strong {
+      color: var(--ink);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+    }
+    .mortgage-bar {
+      height: 4px;
+      background: color-mix(in oklab, var(--ink) 6%, transparent);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .mortgage-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: mg-fill 1.4s cubic-bezier(.2,.8,.2,1) 1 both;
+    }
+    @keyframes mg-fill {
+      from { width: 0% !important; }
+    }
+    .mortgage-foot {
+      font-size: 11px;
+      color: var(--ink-3);
+      font-style: italic;
+    }
+
+    /* Verify card */
+    .verify-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .verify-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      gap: 10px;
+      align-items: baseline;
+      padding: 7px 0;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+    }
+    .verify-list li:first-child { border-top: none; }
+    .verify-list .vf-mark {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .verify-list .vf-ok .vf-mark {
+      background: rgba(25,169,116,0.16);
+      color: #19a974;
+    }
+    .verify-list .vf-warn .vf-mark {
+      background: color-mix(in oklab, var(--accent) 18%, transparent);
+      color: var(--accent);
+    }
+    .verify-list .vf-name { color: var(--ink); }
+    .verify-list .vf-note {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      color: var(--ink-3);
+    }
+    .verify-list .vf-warn .vf-note { color: var(--accent); }
+
+    /* ── Section base ──────────────────────────────────────────────────────── */
+    section { padding: 80px 0; position: relative; }
+    .section-head { margin-bottom: 48px; max-width: 720px; }
+    .section-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(30px, 3.6vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.018em;
+      margin: 0 0 16px;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .section-intro {
+      font-size: 17px;
+      color: var(--ink-2);
+      margin: 0;
+      max-width: 60ch;
+      text-wrap: pretty;
+    }
+
+    /* ── Workflows ─────────────────────────────────────────────────────────── */
+    .workflows { border-top: 1px solid var(--rule); }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 800px) {
+      .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: border-color 200ms ease, transform 200ms ease, background 200ms ease;
+    }
+    .card:hover {
+      border-color: var(--rule-strong);
+      transform: translateY(-2px);
+    }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .card-diagram {
+      margin: 4px 0 0;
+      background: var(--surface-2);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 10px 8px 6px;
+    }
+    .diagram {
+      width: 100%;
+      height: auto;
+      display: block;
+      color: var(--ink-2);
+    }
+    .diagram .dg-lbl {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      fill: var(--ink-2);
+    }
+    .diagram .dg-sub {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      letter-spacing: 0.06em;
+      fill: var(--ink-3);
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin: 4px 0 0;
+      color: var(--ink);
+    }
+    .card p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .card .example {
+      font-size: 13.5px;
+      color: var(--ink-3);
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+      line-height: 1.5;
+    }
+    .card .example em { font-style: italic; }
+
+    /* ── How we work — rail ────────────────────────────────────────────────── */
+    .how { border-top: 1px solid var(--rule); }
+    .rail {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .rail-step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 24px;
+      padding: 28px 0;
+      align-items: start;
+    }
+    .rail-step::after {
+      content: '';
+      position: absolute;
+      left: 28px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--rule);
+    }
+    .rail-step:first-child::after { top: 28px; }
+    .rail-step:last-child::after { bottom: calc(100% - 56px); }
+
+    .rail-num {
+      position: relative;
+      z-index: 1;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+    .num-mark {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .rail-body h3 {
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.012em;
+      margin: 8px 0 8px;
+      color: var(--ink);
+    }
+    .rail-body p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    @media (min-width: 800px) {
+      .rail-step { grid-template-columns: 120px 1fr; gap: 36px; padding: 40px 0; }
+      .rail-step::after { left: 40px; }
+      .rail-step:first-child::after { top: 40px; }
+      .rail-step:last-child::after { bottom: calc(100% - 80px); }
+      .rail-num { width: 80px; height: 80px; }
+      .num-mark { font-size: 30px; }
+      .rail-body h3 { font-size: 28px; }
+    }
+
+    /* ── Who ───────────────────────────────────────────────────────────────── */
+    .who { border-top: 1px solid var(--rule); }
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    @media (min-width: 900px) {
+      .who-grid { grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: start; }
+    }
+    .who-bio p {
+      margin: 0 0 18px;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.65;
+      max-width: 60ch;
+    }
+    .who-bio p:last-child { margin-bottom: 0; }
+    .who-name {
+      color: var(--ink) !important;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .who-role { color: var(--ink-2) !important; font-weight: 400; font-style: italic; }
+
+    .trust-signals {
+      list-style: none;
+      margin: 0;
+      padding: 24px 28px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 15px;
+    }
+    .trust-signals li {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+      align-items: baseline;
+      color: var(--ink-2);
+    }
+    .trust-signals li + li { padding-top: 14px; border-top: 1px solid var(--rule); }
+    .trust-signals .ts-lbl {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .trust-signals .ts-val {
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    /* ── Closing ───────────────────────────────────────────────────────────── */
+    .closing {
+      border-top: 1px solid var(--rule);
+      padding: 120px 0 140px;
+      text-align: left;
+      background:
+        radial-gradient(ellipse 60% 80% at 80% 50%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%);
+    }
+    .closing .big-text {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 6.4vw, 80px);
+      line-height: 1.0;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+      margin: 0 0 48px;
+      text-wrap: balance;
+    }
+    .closing .big-text em {
+      font-style: italic;
+      color: var(--accent);
+    }
+    .closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+    }
+    .closing-or {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .closing-wa {
+      font-size: 17px;
+      color: var(--ink-2);
+    }
+    .closing-wa strong { color: var(--ink); font-weight: 500; }
+    .closing .below-button {
+      margin: 24px 0 0;
+      color: var(--ink-3);
+      font-size: 14.5px;
+    }
+
+    /* ── Footer ────────────────────────────────────────────────────────────── */
+    .site-foot {
+      border-top: 1px solid var(--rule);
+      padding: 28px 0 36px;
+    }
+    .foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .foot-meta {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      text-transform: uppercase;
+    }
+
+    .listing-thumb svg { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════════════╗
+     ║  EDIT-ME · founder/contact placeholders used throughout the page.   ║
+     ║  Search the file for these strings and replace in place:            ║
+     ║    • Kuusho Adeyemi      ← founder name                             ║
+     ║    • Lagos               ← city (Trust Signals + Footer)            ║
+     ║    • +234 803 555 0110   ← WhatsApp display number                  ║
+     ║    • 2348035550110       ← WhatsApp digits-only (in wa.me URLs)     ║
+     ║    • hello@pantelai.com  ← email                                    ║
+     ║    • cal.pantelai.com    ← Calendly link display text               ║
+     ║  Also update the href="#book" anchors when a real booking URL exists.║
+     ╚══════════════════════════════════════════════════════════════════════╝ -->
+
+<div class="pa-root pa-warm pa-dark">
+
+  <nav class="topbar" id="topbar">
+    <div class="container topbar-row">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 12 V2 H7.5 a3 3 0 0 1 0 6 H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="11" cy="11" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">PantelAI</span>
+      </div>
+      <div class="topbar-actions">
+        <a href="https://wa.me/2348035550110" class="topbar-wa">WhatsApp</a>
+        <a href="#book" class="topbar-cta">Book a call</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── 01 Hero ─────────────────────────────────────────────────────────── -->
+  <header class="hero" data-screen-label="01 Hero">
+    <div class="ambient" aria-hidden="true" id="ambient-field"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> Building in Lagos &amp; Abuja</p>
+        <h1 class="hero-h1">We integrate AI into the work you <em>already</em> do.</h1>
+        <p class="subhead">Lead generation, document handling, payment reminders — guarded by local models so nothing dangerous gets through.</p>
+        <div class="cta-row">
+          <a href="#book" class="btn-primary">Book a Discovery Call <span class="arrow">→</span></a>
+          <a href="https://wa.me/2348035550110" class="whatsapp-link">
+            <span class="wa-glyph" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.5 11.5 0 0 0 3.6 19l-1.6 5 5.1-1.6A11.5 11.5 0 1 0 20.5 3.5Zm-8.5 19a9.5 9.5 0 0 1-4.8-1.3l-.3-.2-3 .9.9-2.9-.2-.3a9.5 9.5 0 1 1 7.4 3.8Zm5.5-7.1c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a7.7 7.7 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.5a.5.5 0 0 0 0-.5l-1-2.3c-.3-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.6 6 6 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.7 2.6.8 3.5.6a3 3 0 0 0 2-1.4 2.4 2.4 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg>
+            </span>
+            <span>or WhatsApp <strong>+234 803 555 0110</strong></span>
+          </a>
+        </div>
+      </div>
+
+      <aside class="chat-demo" aria-label="Live demo of PantelAI workflows">
+        <div class="chat-frame">
+          <div class="chat-head">
+            <div class="chat-dot"></div>
+            <span class="chat-title" id="chat-title">prospect.session · live</span>
+            <span class="chat-rec">REC</span>
+          </div>
+          <div class="chat-meta">
+            <span class="chat-meta-role" id="chat-meta-role">Real-estate prospect · Lagos</span>
+            <span class="chat-meta-flow" id="chat-meta-flow">Lead generation</span>
+          </div>
+          <div class="chat-body" id="chat-body"></div>
+          <div class="chat-foot">
+            <span class="chat-foot-lbl" id="chat-foot-label">routed via PantelAI · local screen passed</span>
+            <span class="chat-pips" id="chat-pips" aria-hidden="true"></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ── 02 Workflows ────────────────────────────────────────────────────── -->
+  <section class="workflows" data-screen-label="02 Workflows">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">01 / 03</span>
+        <h2>Three workflows we ship today.</h2>
+        <p class="section-intro">We meet you where you are. You don't need to redesign your operations. We pick one piece of work that's slow, and we automate it.</p>
+      </div>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-tag">Workflow 01</div>
+          <div class="card-diagram">
+            <svg viewBox="0 0 280 88" class="diagram" aria-hidden="true">
+              <g transform="translate(0, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <rect x="-7" y="-5" width="14" height="9" rx="2"/>
+                    <path d="M-3 4 v2 l3-2"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">prospect</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">chats</text>
+              </g>
+              <line x1="56" y1="31" x2="124" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="56" to="124" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <g transform="translate(124, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <path d="M0 -6 L0 6 M-6 0 L6 0 M-4 -4 L4 4 M-4 4 L4 -4"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">agent</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">matches</text>
+              </g>
+              <line x1="180" y1="31" x2="248" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="180" to="248" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+              </circle>
+              <g transform="translate(224, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <circle cx="0" cy="-2" r="2.5"/>
+                    <path d="M-5 6 a5 5 0 0 1 10 0"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">team</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">routed</text>
+              </g>
+            </svg>
+          </div>
+          <h3>AI Lead Generation</h3>
+          <p>A chat agent that talks to your prospects, understands what they're looking for, searches your inventory or services in real time, and routes ready buyers to the right person on your team — with descriptions, photos, and a clear handoff.</p>
+          <p class="example"><em>Currently being deployed for an Abuja real estate developer: prospects open a chat, describe what they want (area, bedrooms, budget), and the agent surfaces matching listings — then notifies the developer's team the moment the prospect is ready to view.</em></p>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Workflow 02</div>
+          <div class="card-diagram">
+            <svg viewBox="0 0 280 88" class="diagram" aria-hidden="true">
+              <g transform="translate(0, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <circle cx="-1" cy="-1" r="4"/>
+                    <path d="M2 2 L6 6"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">ask</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">plain text</text>
+              </g>
+              <line x1="56" y1="31" x2="124" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="56" to="124" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <g transform="translate(124, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <rect x="-6" y="-6" width="12" height="3"/>
+                    <rect x="-6" y="-1.5" width="12" height="3"/>
+                    <rect x="-6" y="3" width="12" height="3"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">local index</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">on your box</text>
+              </g>
+              <line x1="180" y1="31" x2="248" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="180" to="248" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+              </circle>
+              <g transform="translate(224, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round">
+                    <path d="M-5 0 L-1 4 L5 -4"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">answer</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">cited</text>
+              </g>
+            </svg>
+          </div>
+          <h3>Document &amp; Data Verification</h3>
+          <p>Make your company's documents searchable in plain language. Find any clause, any contract, any record in seconds. Verify integrity, flag inconsistencies, and stop hunting through shared drives.</p>
+          <p class="example"><em>Vector search runs on your own systems. Only the question — never the document — reaches an external model.</em></p>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Workflow 03</div>
+          <div class="card-diagram">
+            <svg viewBox="0 0 280 88" class="diagram" aria-hidden="true">
+              <g transform="translate(0, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <path d="M-4 -6 H3 L5 -4 V6 H-4 Z"/>
+                    <path d="M-2 -2 H2 M-2 1 H2 M-2 4 H1"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">invoice</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">generated</text>
+              </g>
+              <line x1="56" y1="31" x2="124" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="56" to="124" dur="3s" repeatCount="indefinite"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite"/>
+              </circle>
+              <g transform="translate(124, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="none" stroke="var(--accent)" stroke-opacity="0.4" stroke-width="1"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.4" fill="none">
+                    <path d="M-4 3 a4 4 0 0 1 8 0 v-3 a4 4 0 0 0 -8 0 z"/>
+                    <path d="M-1 5 h2"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">reminder</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">day 3, 7, 14</text>
+              </g>
+              <line x1="180" y1="31" x2="248" y2="31" stroke="var(--rule-strong)" stroke-width="1" stroke-dasharray="2 4"/>
+              <circle r="2.5" fill="var(--accent)" class="wire-pulse">
+                <animate attributeName="cx" from="180" to="248" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.9;1" dur="3s" repeatCount="indefinite" begin="-1.5s"/>
+              </circle>
+              <g transform="translate(224, 0)">
+                <rect x="0" y="14" width="56" height="34" rx="6" fill="var(--surface-2)" stroke="var(--rule-strong)"/>
+                <g transform="translate(28, 31)">
+                  <g stroke="currentColor" stroke-width="1.5" fill="none">
+                    <path d="M-4 -6 V6 M4 -6 V6 M-4 -6 L4 6 M-6 -2 H6 M-6 2 H6"/>
+                  </g>
+                </g>
+                <text x="28" y="62" text-anchor="middle" class="dg-lbl">paid</text>
+                <text x="28" y="76" text-anchor="middle" class="dg-sub">reconciled</text>
+              </g>
+            </svg>
+          </div>
+          <h3>Payment Workflows</h3>
+          <p>Automated invoice generation, scheduled payment reminders to clients, and structured follow-up sequences. Connected to the bookkeeping you already use.</p>
+          <p class="example"><em>Reminders go out without anyone at your office having to remember. Follow-ups escalate on a schedule you set.</em></p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 How we work ──────────────────────────────────────────────────── -->
+  <section class="how" data-screen-label="03 How">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">02 / 03</span>
+        <h2>How we work.</h2>
+      </div>
+      <ol class="rail">
+        <li class="rail-step" style="--i: 0">
+          <div class="rail-num"><span class="num-mark">01</span></div>
+          <div class="rail-body">
+            <h3>We meet.</h3>
+            <p>You walk us through what's eating time. We listen, we ask, we map.</p>
+          </div>
+        </li>
+        <li class="rail-step" style="--i: 1">
+          <div class="rail-num"><span class="num-mark">02</span></div>
+          <div class="rail-body">
+            <h3>We scope one workflow.</h3>
+            <p>Real outcome, agreed timeline, fixed scope. No multi-month engagements before there's something working.</p>
+          </div>
+        </li>
+        <li class="rail-step" style="--i: 2">
+          <div class="rail-num"><span class="num-mark">03</span></div>
+          <div class="rail-body">
+            <h3>We build, deploy, and stay.</h3>
+            <p>We ship the workflow, train your team, and stay on to keep it healthy as the work evolves.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── 04 Who ──────────────────────────────────────────────────────────── -->
+  <section class="who" data-screen-label="04 Who">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-num">03 / 03</span>
+        <h2>Who you're working with.</h2>
+      </div>
+      <div class="who-grid">
+        <div class="who-bio">
+          <p class="who-name">Kuusho Adeyemi. <span class="who-role">Founder of PantelAI.</span></p>
+          <p>I build AI systems for Nigerian businesses because the same patterns that already work in Lagos, Abuja, and beyond — relationship-driven sales, archive-heavy operations, manual follow-up — are exactly the patterns AI is good at making faster. I work with founders and MDs who don't want to become technical, but who want their teams to stop spending hours on work an agent can finish in seconds.</p>
+          <p>Every PantelAI system is built so the dangerous parts stay local: data lives where you put it, prompts get screened before any external model sees them, and nothing destructive happens without a human approving it.</p>
+        </div>
+
+        <ul class="trust-signals">
+          <li>
+            <span class="ts-lbl">Office</span>
+            <span class="ts-val">Lagos — visits by appointment</span>
+          </li>
+          <li>
+            <span class="ts-lbl">WhatsApp</span>
+            <span class="ts-val">+234 803 555 0110</span>
+          </li>
+          <li>
+            <span class="ts-lbl">Email</span>
+            <span class="ts-val">hello@pantelai.com</span>
+          </li>
+          <li>
+            <span class="ts-lbl">Book a call</span>
+            <span class="ts-val"><a href="#book">cal.pantelai.com</a></span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 Closing ──────────────────────────────────────────────────────── -->
+  <section class="closing" id="book" data-screen-label="05 Closing">
+    <div class="container">
+      <p class="big-text">
+        Tell us what's slow.<br>
+        <em>We'll show you what's possible.</em>
+      </p>
+      <div class="closing-actions">
+        <a href="#" class="btn-primary btn-large">Book a Discovery Call <span class="arrow">→</span></a>
+        <span class="closing-or">or</span>
+        <a href="https://wa.me/2348035550110" class="closing-wa">WhatsApp <strong>+234 803 555 0110</strong></a>
+      </div>
+      <p class="below-button">We reply within the day.</p>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────── -->
+  <footer class="site-foot">
+    <div class="container foot-row">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2 12 V2 H7.5 a3 3 0 0 1 0 6 H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/>
+            <circle cx="11" cy="11" r="1.4" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-name">PantelAI</span>
+      </div>
+      <span class="foot-meta">© PantelAI · Lagos &amp; Abuja</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // All DOM construction below uses createElement / textContent only — no innerHTML.
+
+  function el(tag, opts) {
+    var n = document.createElement(tag);
+    if (!opts) return n;
+    if (opts.cls) n.className = opts.cls;
+    if (opts.text != null) n.textContent = String(opts.text);
+    if (opts.attrs) for (var k in opts.attrs) n.setAttribute(k, opts.attrs[k]);
+    if (opts.style) for (var s in opts.style) n.style[s] = opts.style[s];
+    if (opts.kids) opts.kids.forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, attrs, kids) {
+    var n = document.createElementNS(SVG_NS, tag);
+    if (attrs) for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (kids) kids.forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+
+  // ── Ambient breathing dot field (32 cols × 14 rows) ─────────────────────
+  (function () {
+    var field = document.getElementById('ambient-field');
+    if (!field) return;
+    var cols = 32, rows = 14;
+    var frag = document.createDocumentFragment();
+    for (var r = 0; r < rows; r++) {
+      for (var c = 0; c < cols; c++) {
+        var phase = (r * 7 + c * 3) % 24;
+        var dot = document.createElement('span');
+        dot.className = 'amb-dot';
+        dot.style.left = ((c + 0.5) * (100 / cols)) + '%';
+        dot.style.top = ((r + 0.5) * (100 / rows)) + '%';
+        dot.style.animationDelay = (-phase * 0.25) + 's';
+        frag.appendChild(dot);
+      }
+    }
+    field.appendChild(frag);
+  })();
+
+  // ── Sticky-nav scroll detection ─────────────────────────────────────────
+  (function () {
+    var bar = document.getElementById('topbar');
+    if (!bar) return;
+    function onScroll() {
+      if (window.scrollY > 480) bar.classList.add('is-stuck');
+      else bar.classList.remove('is-stuck');
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // ── Live chat demo (4 scenarios, auto-cycling, fixed-size frame) ────────
+  (function () {
+    var body       = document.getElementById('chat-body');
+    var headTitle  = document.getElementById('chat-title');
+    var metaRole   = document.getElementById('chat-meta-role');
+    var metaFlow   = document.getElementById('chat-meta-flow');
+    var footLabel  = document.getElementById('chat-foot-label');
+    var pipsRow    = document.getElementById('chat-pips');
+    if (!body || !headTitle || !metaRole || !metaFlow || !footLabel || !pipsRow) return;
+
+    // ── Card builders ─────────────────────────────────────────────────────
+    function buildListing() {
+      var thumbSvg = svgEl('svg', { viewBox: '0 0 80 56', width: '80', height: '56', 'aria-hidden': 'true' }, [
+        svgEl('rect', { x: '0',  y: '0',  width: '80', height: '56', fill: 'currentColor', opacity: '0.08' }),
+        svgEl('path', { d: 'M8 40 L40 18 L72 40 L72 50 L8 50 Z', fill: 'currentColor', opacity: '0.5' }),
+        svgEl('rect', { x: '34', y: '32', width: '12', height: '18', fill: 'currentColor', opacity: '0.9' }),
+        svgEl('rect', { x: '14', y: '42', width: '6',  height: '6',  fill: 'currentColor', opacity: '0.6' }),
+        svgEl('rect', { x: '60', y: '42', width: '6',  height: '6',  fill: 'currentColor', opacity: '0.6' })
+      ]);
+      var thumb = el('div', { cls: 'listing-thumb', kids: [thumbSvg] });
+      var meta = el('div', { cls: 'listing-meta', kids: [
+        el('div', { cls: 'rich-title', text: '3-bed apt · Lekki Phase 1' }),
+        el('div', { cls: 'rich-row', kids: [
+          el('span', { text: '₦72m' }), el('span', { text: '·' }),
+          el('span', { text: '180 m²' }), el('span', { text: '·' }),
+          el('span', { text: 'ready' })
+        ]}),
+        el('div', { cls: 'rich-row sub', text: 'Available for viewing this week' })
+      ]});
+      return el('div', { cls: 'rich-card listing-card', kids: [thumb, meta] });
+    }
+
+    function buildArchive() {
+      function row(date, title, amt) {
+        return el('li', { kids: [
+          el('span', { cls: 'ar-date',  text: date }),
+          el('span', { cls: 'ar-title', text: title }),
+          el('span', { cls: 'ar-amt',   text: amt })
+        ]});
+      }
+      var head = el('div', { cls: 'rich-card-head', kids: [
+        el('span', { cls: 'rich-eyebrow', text: 'archive · 2025 closings' }),
+        el('span', { cls: 'rich-pill',    text: '12 results' })
+      ]});
+      var more = el('li', { cls: 'ar-more', kids: [ el('span', { text: '+ 9 more' }) ]});
+      var list = el('ul', { cls: 'archive-list', kids: [
+        row('14 Mar', 'Plot 14, Maitama II',  '₦820m'),
+        row('02 Jun', 'Plot 7, Maitama Ext.', '₦650m'),
+        row('19 Sep', 'Plot 22, Maitama I',   '₦540m'),
+        more
+      ]});
+      return el('div', { cls: 'rich-card archive-card', kids: [head, list] });
+    }
+
+    function buildMortgage() {
+      function cell(lbl, val) {
+        return el('div', { kids: [
+          el('span',   { text: lbl }),
+          el('strong', { text: val })
+        ]});
+      }
+      var head = el('div', { cls: 'rich-card-head', kids: [
+        el('span', { cls: 'rich-eyebrow',          text: 'mortgage · Plot 47, Kaura' }),
+        el('span', { cls: 'rich-pill rich-pill-warn', text: 'Due 14 May' })
+      ]});
+      var amount = el('div', { cls: 'mortgage-amount', kids: [
+        el('span', { cls: 'mg-lbl', text: 'Next payment' }),
+        el('span', { cls: 'mg-amt', text: '₦485,200' })
+      ]});
+      var grid = el('div', { cls: 'mortgage-grid', kids: [
+        cell('Outstanding',  '₦18.6m'),
+        cell('Paid to date', '₦11.4m'),
+        cell('Term left',    '78 mo'),
+        cell('Rate',         '14.5%')
+      ]});
+      var fill = el('div', { cls: 'mortgage-bar-fill', style: { width: '38%' } });
+      var bar  = el('div', { cls: 'mortgage-bar', attrs: { 'aria-hidden': 'true' }, kids: [fill] });
+      var foot = el('div', { cls: 'mortgage-foot', text: '38% of principal repaid · on schedule' });
+      return el('div', { cls: 'rich-card mortgage-card', kids: [head, amount, grid, bar, foot] });
+    }
+
+    function buildVerify() {
+      function row(kind, name, note, mark) {
+        return el('li', { cls: 'vf-' + kind, kids: [
+          el('span', { cls: 'vf-mark', text: mark }),
+          el('span', { cls: 'vf-name', text: name }),
+          el('span', { cls: 'vf-note', text: note })
+        ]});
+      }
+      var head = el('div', { cls: 'rich-card-head', kids: [
+        el('span', { cls: 'rich-eyebrow',           text: 'title check · Plot 9, Maitama' }),
+        el('span', { cls: 'rich-pill rich-pill-ok', text: '3 / 4 clean' })
+      ]});
+      var list = el('ul', { cls: 'verify-list', kids: [
+        row('ok',   'Certificate of Occupancy', 'matches AGIS record',    '✓'),
+        row('ok',   'Deed of Assignment',       'signatures verified',    '✓'),
+        row('ok',   "Governor's consent",       'on file · 2024',          '✓'),
+        row('warn', 'Survey plan',              'boundary mismatch — flagged', '!')
+      ]});
+      return el('div', { cls: 'rich-card verify-card', kids: [head, list] });
+    }
+
+    function buildBubble(side, text) {
+      return el('div', { cls: 'msg ' + side, kids: [ el('div', { cls: 'bubble', text: text }) ]});
+    }
+    function buildSystem(text) {
+      return el('div', { cls: 'msg msg-system', kids: [ el('span', { cls: 'sys-line', text: text }) ]});
+    }
+    function buildTyping(side) {
+      var dots = [el('span'), el('span'), el('span')];
+      return el('div', { cls: 'msg ' + side, attrs: { 'data-typing': '1' }, kids: [
+        el('div', { cls: 'bubble typing', kids: dots })
+      ]});
+    }
+    var CARD_BUILDERS = {
+      listing:  buildListing,
+      archive:  buildArchive,
+      mortgage: buildMortgage,
+      verify:   buildVerify
+    };
+    function renderMsg(m) {
+      if (m.who === 'card')   return el('div', { cls: 'msg msg-bot', kids: [CARD_BUILDERS[m.kind]()] });
+      if (m.who === 'system') return buildSystem(m.text);
+      var side = m.who === 'user' ? 'msg-user' : 'msg-bot';
+      return buildBubble(side, m.text);
+    }
+
+    // ── Scenarios (verbatim from design v2) ───────────────────────────────
+    var SCENARIOS = [
+      {
+        id: 'leadgen',
+        sessionLabel: 'prospect.session',
+        role:         'Real-estate prospect · Lagos',
+        workflow:     'Lead generation',
+        foot:         'routed via PantelAI · local screen passed',
+        script: [
+          { who: 'bot',    text: 'Hi — what kind of place are you looking for?', delay: 600 },
+          { who: 'user',   text: '3-bed flat in Lekki, max ₦80m',                delay: 1300, typing: 900 },
+          { who: 'bot',    text: 'Got it. Found 4 matching listings.',           delay: 1000 },
+          { who: 'card',   kind: 'listing',                                      delay: 500 },
+          { who: 'bot',    text: 'Want me to flag the developer to call you?',   delay: 1200 },
+          { who: 'user',   text: 'Yes please',                                   delay: 800,  typing: 600 },
+          { who: 'system', text: 'Routed to Adaeze · Sales · viewing scheduled', delay: 800 }
+        ]
+      },
+      {
+        id: 'archive',
+        sessionLabel: 'staff.session',
+        role:         'Sales associate · prepping a deck',
+        workflow:     'Document & data',
+        foot:         'vector index · documents stay on your server',
+        script: [
+          { who: 'user',   text: "Pull last year's Maitama plot sales for the Q3 deck", delay: 700,  typing: 900 },
+          { who: 'bot',    text: 'Searching the archive…',                              delay: 800 },
+          { who: 'card',   kind: 'archive',                                              delay: 500 },
+          { who: 'user',   text: 'Just the ones over ₦500m',                            delay: 1300, typing: 700 },
+          { who: 'bot',    text: '7 records. Want them as a slide-ready table?',         delay: 1100 },
+          { who: 'user',   text: 'Yes, with prices and buyer category',                  delay: 900,  typing: 700 },
+          { who: 'system', text: 'Exported · Q3-Maitama-sales.pptx · 7 rows',           delay: 800 }
+        ]
+      },
+      {
+        id: 'mortgage',
+        sessionLabel: 'client.session',
+        role:         'Homeowner · Kaura, Abuja',
+        workflow:     'Payment workflows',
+        foot:         'scheduled reminder · sent over WhatsApp Business',
+        script: [
+          { who: 'bot',    text: 'Good morning Mr. Okeke — a quick reminder on your mortgage.', delay: 700 },
+          { who: 'card',   kind: 'mortgage',                                                     delay: 600 },
+          { who: 'bot',    text: 'Reply 1 to pay now, 2 to talk to your account officer.',       delay: 1300 },
+          { who: 'user',   text: '1',                                                            delay: 1100, typing: 500 },
+          { who: 'system', text: 'Paystack link sent · ₦485,200 · due 14 May',                   delay: 800 }
+        ]
+      },
+      {
+        id: 'verify',
+        sessionLabel: 'diaspora.session',
+        role:         'Diaspora buyer · London → Maitama plot',
+        workflow:     'Document verification',
+        foot:         'documents verified locally · only the result was shared',
+        script: [
+          { who: 'user',   text: 'Can you check the C of O and deed I just uploaded?',                            delay: 800,  typing: 900 },
+          { who: 'bot',    text: 'Running checks against AGIS & Land Registry records…',                          delay: 1100 },
+          { who: 'card',   kind: 'verify',                                                                         delay: 600 },
+          { who: 'bot',    text: 'Title is clean. One inconsistency in the survey plan — flagged for your lawyer.', delay: 1500 },
+          { who: 'user',   text: 'Send the report to my solicitor',                                                delay: 1100, typing: 700 },
+          { who: 'system', text: 'Report sent · Adekunle & Co. · audit trail saved',                                delay: 800 }
+        ]
+      }
+    ];
+
+    var currentIdx = 0;
+    var runId = 0;
+
+    function setPips() {
+      while (pipsRow.firstChild) pipsRow.removeChild(pipsRow.firstChild);
+      SCENARIOS.forEach(function (_, i) {
+        pipsRow.appendChild(el('span', { cls: 'chat-pip' + (i === currentIdx ? ' is-on' : '') }));
+      });
+    }
+    function setScenarioMeta(s) {
+      headTitle.textContent = s.sessionLabel + ' · live';
+      metaRole.textContent  = s.role;
+      metaFlow.textContent  = s.workflow;
+      footLabel.textContent = s.foot;
+    }
+    function clearBody() {
+      while (body.firstChild) body.removeChild(body.firstChild);
+    }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+    async function runCycle() {
+      runId++;
+      var myRun = runId;
+      var s = SCENARIOS[currentIdx];
+      setPips();
+      setScenarioMeta(s);
+      clearBody();
+      await wait(600);
+      if (myRun !== runId) return;
+      for (var i = 0; i < s.script.length; i++) {
+        var m = s.script[i];
+        if (m.typing) {
+          var side = m.who === 'user' ? 'msg-user' : 'msg-bot';
+          var t = buildTyping(side);
+          body.appendChild(t);
+          await wait(m.typing);
+          if (myRun !== runId) return;
+          if (t.parentNode) t.parentNode.removeChild(t);
+        }
+        await wait(m.delay);
+        if (myRun !== runId) return;
+        body.appendChild(renderMsg(m));
+      }
+      await wait(3200);
+      if (myRun !== runId) return;
+      currentIdx = (currentIdx + 1) % SCENARIOS.length;
+      runCycle();
+    }
+
+    runCycle();
+  })();
+</script>
+
+</body>
+</html>
